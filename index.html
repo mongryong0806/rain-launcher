@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko" data-theme="mid" data-density="compact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAIN 솔루션 포트폴리오 · 이사진 및 대외 확인 (v7.6)</title>
+<style>
+  :root,
+  html[data-theme="mid"] {
+    --bg: #2B313C; --panel: #333B48; --card: #394150; --card-hover: #434D5F;
+    --border: #4D586B; --border-strong: #64748B; --text: #F1F5F9; --muted: #CBD5E1;
+    --accent: #60A5FA; --accent-soft: rgba(96, 165, 250, 0.18);
+    --ok: #4ADE80; --warn: #FBBF24; --backdrop: rgba(15, 23, 42, 0.56);
+  }
+  html[data-theme="light"] {
+    --bg: #F1F5F9; --panel: #FFFFFF; --card: #F8FAFC; --card-hover: #EAF1FB;
+    --border: #CBD5E1; --border-strong: #94A3B8; --text: #0F172A; --muted: #475569;
+    --accent: #1D4ED8; --accent-soft: rgba(29, 78, 216, 0.12);
+    --ok: #15803D; --warn: #B45309; --backdrop: rgba(15, 23, 42, 0.38);
+  }
+  html[data-theme="dark"] {
+    --bg: #080D16; --panel: #0F1623; --card: #151F30; --card-hover: #1A273D;
+    --border: #1E2D45; --border-strong: #2C4163; --text: #E6EDF6; --muted: #9DB0CC;
+    --accent: #38BDF8; --accent-soft: rgba(56, 189, 248, 0.15);
+    --ok: #4ADE80; --warn: #FBBF24; --backdrop: rgba(2, 6, 23, 0.65);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 14px; line-height: 1.45; overflow-x: clip;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .hdr {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+  }
+  .hdr-left, .hdr-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+  .brand { font-weight: 800; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); white-space: nowrap; }
+  .pill-ok { background: transparent; color: var(--ok); border-color: var(--ok); }
+  .pill-warn { background: transparent; color: var(--warn); border-color: var(--warn); }
+  .btn { appearance: none; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 7px; padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--card-hover); border-color: var(--accent); color: var(--accent); }
+  .seg-group { display: inline-flex; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 2px; gap: 2px; }
+  .seg-btn { border: 1px solid transparent; background: transparent; color: var(--muted); border-radius: 5px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .seg-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .search-inp { padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font-size: 13px; min-width: 180px; }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 14px 16px 36px; min-width: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tab-btn { appearance: none; border: 1px solid var(--border); background: var(--panel); color: var(--muted); border-radius: 8px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .chip { appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .meta-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  html[data-density="compact"] .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px;
+    cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  }
+  .card:hover { background: var(--card-hover); border-color: var(--accent); }
+  .card-title { font-weight: 800; font-size: 13.5px; color: var(--text); }
+  .card-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .card-foot { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 4px; }
+  .backdrop { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--backdrop); z-index: 45; display: none; }
+  .backdrop.open { display: block; }
+  .pocket { position: fixed; top: 0; bottom: 0; z-index: 50; background: var(--panel); width: 310px; max-width: 86vw; display: flex; flex-direction: column; transition: transform 0.2s ease; pointer-events: none; }
+  #left-pocket { left: 0; border-right: 1px solid var(--border-strong); transform: translateX(-102%); }
+  #right-pocket { right: 0; border-left: 1px solid var(--border-strong); transform: translateX(102%); }
+  #left-pocket.open, #right-pocket.open { transform: translateX(0); pointer-events: auto; }
+  .pocket-hdr { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 13.5px; }
+  .pocket-body { padding: 12px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .detail-box { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--card); font-size: 12px; }
+  .link-btn { display: inline-block; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 700; font-size: 12px; }
+  @media (max-width: 640px) { .search-inp { width: 100%; } .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-left">
+    <button type="button" class="btn" id="btn-left">☰ 트리</button>
+    <span class="brand">RAIN 솔루션 포트폴리오</span>
+    <span class="pill">v7.6 · L2/L3 대외·이사진</span>
+  </div>
+  <div class="hdr-right">
+    <input type="search" id="inp-search" class="search-inp" placeholder="솔루션 검색 (Ctrl+K)" aria-label="솔루션 검색" />
+    <div class="seg-group" id="theme-group" role="group" aria-label="테마">
+      <button type="button" class="seg-btn" data-theme="light">라이트</button>
+      <button type="button" class="seg-btn active" data-theme="mid">중간톤</button>
+      <button type="button" class="seg-btn" data-theme="dark">다크</button>
+    </div>
+    <div class="seg-group" id="scale-group" role="group" aria-label="배율">
+      <button type="button" class="seg-btn active" data-density="compact">50%</button>
+      <button type="button" class="seg-btn" data-density="normal">100%</button>
+    </div>
+    <button type="button" class="btn" id="btn-right">상세</button>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="pocket" id="left-pocket" aria-label="트리 메뉴">
+  <div class="pocket-hdr"><span>☰ 포트폴리오 트리</span><button type="button" class="btn" id="btn-close-left">✕</button></div>
+  <div class="pocket-body" id="left-body"></div>
+</aside>
+<aside class="pocket" id="right-pocket" aria-label="상세 정보">
+  <div class="pocket-hdr"><span>상세 정보</span><button type="button" class="btn" id="btn-close-right">✕</button></div>
+  <div class="pocket-body" id="right-body"><div class="detail-box">카드를 클릭하면 상세 정보와 접속 링크가 표시됩니다.</div></div>
+</aside>
+
+<main class="wrap">
+  <div class="bar" id="stage-switcher" role="tablist" aria-label="성숙도 단계"></div>
+  <div class="bar" id="area-switcher" role="tablist" aria-label="사업 영역 필터"></div>
+  <div class="meta-line">
+    <span id="meta-count" class="tnum">0건 표시</span>
+    <span>공유 등급: [L2/L3 · 이사진 및 대외 확인용] · 갱신: 2026-12-28 15:21:34 KST</span>
+  </div>
+  <div class="grid" id="cards-grid"></div>
+</main>
+
+<script>
+window.RAIN_V76 = {"title":"RAIN 솔루션 포트폴리오 · 이사진 및 대외 확인 (v7.6)","version":"7.6-L2L3","built_at":"2026-12-28 15:21:34 KST","stages":[{"id":"CORE_ACTIVE","label":"핵심 운영·진행 (1+2단계)"},{"id":"STAGE_1_LIVE","label":"1단계 · 실전 운영"},{"id":"STAGE_2_ACTIVE","label":"2단계 · 진행·검증 중"},{"id":"STAGE_3_LAB","label":"3단계 · 연구소(공개 검토)"},{"id":"STAGE_4_ARCHIVE","label":"4단계 · 외부 참고 포털"}],"areas":[{"id":"ALL","label":"전체"},{"id":"MINERAL_TRADE_INFRA","label":"광물·무역·인프라"},{"id":"LEGAL_IP_B2B","label":"법률·IP·B2B"},{"id":"EDU_SAFETY_CULTURE","label":"교육·생활안전·문화"}],"cards":[{"id":"fire-safety-lms","stage":"STAGE_1_LIVE","area":"EDU_SAFETY_CULTURE","name":"FirePass Pro v3.0 · 특급 소방안전관리자 맞춤형 학습 플랫폼","sub":"교재 4권 연계 929문항 실전 문제은행(MC 538/S2 92/OX 299) · 모의고사 타이머 · 오프라인 PWA (GitHub Pages 공개 운영 중)","badge":"L3 · 공개 운영","l3_pass":true,"vm1_eol":false,"url":"https://mongryong0806.github.io/fire-safety-lms/","history":["v2.1 로컬 원형 통합","v2.0 초기 시연 버전 통합"]},{"id":"simtrade-ctrm","stage":"STAGE_1_LIVE","area":"MINERAL_TRADE_INFRA","name":"SIMTRADE Executive Lite (GCP HTTPS LIVE · TradeShield 연동)","sub":"리튬 공급망 7단계 시뮬레이터 · XLSX 출력 · TradeShield 리스크 방어 연동","badge":"GCP HTTPS LIVE","l3_pass":true,"vm1_eol":false,"url":"https://34-4-216-33.sslip.io/","history":["로컬 정적 콕핏 통합","GCP 단독 경량 배포 및 HTTPS 전환 완료"]},{"id":"justivault-lite","stage":"STAGE_1_LIVE","area":"LEGAL_IP_B2B","name":"내 사건 기록장 (JustiVault Lite)","sub":"생활 분쟁·증거 타임라인 정리 및 사건 기록 보조 공개 웹앱","badge":"L3 공개","l3_pass":true,"vm1_eol":false,"url":"http://211.233.217.105/case-diary/","history":[]},{"id":"verbalshield-lite","stage":"STAGE_1_LIVE","area":"LEGAL_IP_B2B","name":"구두 약속 확인장 (VerbalShield Lite)","sub":"구두 합의 핵심 조건 정리 및 확인 메모 작성 보조 공개 웹앱","badge":"L3 공개","l3_pass":true,"vm1_eol":false,"url":"http://211.233.217.105/verbal-shield/","history":[]},{"id":"sovereign-safety-guide","stage":"STAGE_1_LIVE","area":"EDU_SAFETY_CULTURE","name":"우리동네 안심안내 (GitHub Pages LIVE)","sub":"시니어 친화 지역 생활안전·병원·약국·쉼터 안내 정적 웹앱","badge":"L3 공개 · GH Pages","l3_pass":true,"vm1_eol":false,"url":"https://mongryong0806.github.io/safety-guide-demo/","history":["GitHub Pages 정적 이전 완료"]},{"id":"roots-finder","stage":"STAGE_1_LIVE","area":"EDU_SAFETY_CULTURE","name":"우리뿌리찾기 (GitHub Pages LIVE)","sub":"214개 성씨·본관 아카이브 검색 및 나만의 가문 기록장 정적 웹앱","badge":"L3 공개 · GH Pages","l3_pass":true,"vm1_eol":false,"url":"https://mongryong0806.github.io/roots-finder-demo/","history":["GitHub Pages 정적 이전 완료"]},{"id":"ai-guard-gateway","stage":"STAGE_2_ACTIVE","area":"LEGAL_IP_B2B","name":"AI Guard Gateway (기업용 AI 보안 워크벤치)","sub":"개인정보·기밀 유출 실시간 탐지·마스킹 · 6대 보안 정책 룰셋 · 감사 로그 & 리포트 (GitHub Pages 공개 운영 중)","badge":"L3 · 공개 운영","l3_pass":true,"vm1_eol":false,"url":"https://mongryong0806.github.io/ai-guard-gateway-demo/","history":["v1.0 팩트시트 원형 통합"]},{"id":"b2b-ip-legal-bundle","stage":"STAGE_2_ACTIVE","area":"LEGAL_IP_B2B","name":"B2B IP 매칭 × 리걸 경계 원스톱 패키지","sub":"고객군 32종 × 3-Track IP 347건 × 12대 비즈니스 법령 경계 통합 영업 시연 앱","badge":"L3 · 검증 완료","l3_pass":true,"vm1_eol":false,"url":"","history":[]},{"id":"ip-matching-3track","stage":"STAGE_2_ACTIVE","area":"LEGAL_IP_B2B","name":"3-Track IP 매칭 솔루션","sub":"공공·만료·신규 특허 조합 탐색 및 기술사업화 매칭 시연 앱","badge":"L3 · 검증 완료","l3_pass":true,"vm1_eol":false,"url":"","history":[]},{"id":"retownos-redev-audit","stage":"STAGE_2_ACTIVE","area":"LEGAL_IP_B2B","name":"ReTownOS 도시정비 · 재개발 분담금 & 공공원장 감사","sub":"비례율·권리가액·추가분담금 시뮬레이션 · 공사비 민감도 분석 · 조합원 진단 리포트 (GitHub Pages 공개 운영 중)","badge":"L3 · 공개 운영","l3_pass":true,"vm1_eol":false,"url":"https://mongryong0806.github.io/retown-os-demo/","history":[]},{"id":"legal-compass-justivault","stage":"STAGE_2_ACTIVE","area":"LEGAL_IP_B2B","name":"Legal Compass × JustiVault 사건 구조화","sub":"분쟁 쟁점 정리·증거 체크리스트 및 변호사 상담 준비 보조 시연 앱","badge":"L3 · 검증 완료","l3_pass":true,"vm1_eol":false,"url":"","history":[]},{"id":"govhorizon-func","stage":"STAGE_2_ACTIVE","area":"LEGAL_IP_B2B","name":"GovHorizon · 정부지원사업 적격 진단 & 정책 레이더","sub":"기업 프로필 진단 · 8개 예시 공고 매칭 · 정책 레이더 · 제안서 리포트 내보내기 (GitHub Pages 공개 운영 중)","badge":"L3 · 공개 운영","l3_pass":true,"vm1_eol":false,"url":"https://mongryong0806.github.io/gov-horizon-demo/","history":["초기 기획안에서 기능형 시연 버전으로 승격"]},{"id":"ventureforge-func","stage":"STAGE_2_ACTIVE","area":"LEGAL_IP_B2B","name":"VentureForge · 기업 번들 패키지 조립기","sub":"특허·사업구조·시제품·계약 모듈 실시간 조립 · 법률/의존성/단위경제 검산 게이트 · 명세서 출력","badge":"L3 · 검증 완료","l3_pass":true,"vm1_eol":false,"url":"","history":["초기 기획안에서 기능형 시연 버전으로 승격"]},{"id":"tradeshield-func","stage":"STAGE_2_ACTIVE","area":"MINERAL_TRADE_INFRA","name":"TradeShield · 10-Rule 무역 리스크 & 방어조항 생성기","sub":"10-Rule 리스크 채점·맞춤 방어조항·6관문 통관 체크리스트·JSON 패킷 연동 (GitHub Pages 공개 운영 중)","badge":"L3 · 공개 운영","l3_pass":true,"vm1_eol":false,"url":"https://mongryong0806.github.io/trade-shield-demo/","history":["초기 기획안에서 기능형 시연 버전으로 승격"]},{"id":"lab-wave1_govhorizon","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"GovHorizon","sub":"정부 보도자료·예산·조달 공고를 역추적해 정책 수혜 산업과 입찰 시그널을 선행 포착하는 정책 레이더","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave1_venturecharter","stage":"STAGE_3_LAB","area":"LEGAL_IP_B2B","name":"VentureCharter","sub":"스타트업 투자·주주간계약·스톡옵션 독소조항을 경기 규칙판·안전벨트·블랙박스 3탭으로 사전 방어","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave1_doc_structure","stage":"STAGE_3_LAB","area":"LEGAL_IP_B2B","name":"DocStructureWeapon","sub":"복잡한 법령·계약서·공고문을 50:50 스플릿 X-Ray 해부대로 분해해 의무·권리·리스크를 즉시 추출","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave1_modu_dividend","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"ModuAiDividend","sub":"시민의 AI 데이터·검수 기여도를 투명하게 정산하고 어뷰징을 세관 스탬프로 걸러내는 시민 배당 OS","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave2_trade_shield","stage":"STAGE_3_LAB","area":"MINERAL_TRADE_INFRA","name":"TradeShield","sub":"신흥국 광물·원자재 무역에서 사기 바이어·선적 지연·환율 급변을 사전 감지하는 리스크 센싱 OS","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave2_verbal_shield","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"VerbalShield","sub":"구두 약속·통화 합의 내용을 즉시 해시 봉인하고 3줄 확인장으로 사후 말바꾸기를 원천 차단","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave2_biz_analyst","stage":"STAGE_3_LAB","area":"MINERAL_TRADE_INFRA","name":"BizAnalyst","sub":"광물·물류 현장의 중량·품위 손실이 자연 감모인지 고의 탈취인지 데이터로 판별하는 감사 엔진","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave2_trade_guard","stage":"STAGE_3_LAB","area":"MINERAL_TRADE_INFRA","name":"TradeGuard","sub":"SIMTRADE CTRM과 직결되는 크로스보더 무역·외환·선적 리스크 통합 플래그십 관제","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave2_commons_trust","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"CommonsTrustOS","sub":"위성·선박AIS·기상 등 7대 공공재 데이터만으로 추가 비용 0원에 화물·현장 실재를 검증","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave3_afri_modular","stage":"STAGE_3_LAB","area":"MINERAL_TRADE_INFRA","name":"AfriModular","sub":"아프리카 광물 산지 배후에 모듈러 오피스·보안 거점을 자산화하는 현지 인프라 운영 모델","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave3_k_local","stage":"STAGE_3_LAB","area":"MINERAL_TRADE_INFRA","name":"K-Local","sub":"현지 한국어 가능 실무 파트너를 육성해 광물 감모·소통 오류를 방어하는 오퍼레이터 플랫폼","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave3_naija_craft","stage":"STAGE_3_LAB","area":"MINERAL_TRADE_INFRA","name":"NaijaCraft","sub":"라고스 라군 육상 체증을 우회해 수상 선박으로 광물·화물을 운송하는 해양 모빌리티 물류","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave3_heritage_vault","stage":"STAGE_3_LAB","area":"LEGAL_IP_B2B","name":"HeritageVault","sub":"국가문화유산 장인의 손기술·암묵지를 보안 아카이빙하고 피지컬 AI 학습 데이터로 재현","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave3_meta_forge","stage":"STAGE_3_LAB","area":"LEGAL_IP_B2B","name":"MetaForge","sub":"KIPRIS 기반으로 특허 접근성(소멸·공유·라이선스)을 3-Track 판별해 중소기업에 역매칭","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave3_venture_forge","stage":"STAGE_3_LAB","area":"LEGAL_IP_B2B","name":"VentureForge","sub":"보유 IP와 시장 결핍 데이터를 역방향 합성해 신규 법인·사업모델을 찍어내는 벤처빌더 OS","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave3_sea_guardian","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"SeaGuardian","sub":"선박 침몰·화재 시 승선원 위치를 3D RTLS로 실시간 추적해 골든타임 내 인명구조를 지원","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave4_omni_exhibi","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"OmniExhibi","sub":"해외 전시 1개 부스에 30~50개사가 공유 입점(비용 90% 절감)하고 3계층 신뢰 영수증으로 바이어 매칭","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave4_fab_trust","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"FabTrust","sub":"팹 건설기능인력의 전입 대기를 3~5일→10분으로 줄이고 임금 100% 직불·대리수령 동결을 강제","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave4_hve_platform","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"HVE-Platform","sub":"은퇴 명장·국대를 대면 노무에서 100% 격리해 감수관으로 두고 2030 크루가 현장을 뛰는 무자본 OS","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave4_alliance_forge","stage":"STAGE_3_LAB","area":"LEGAL_IP_B2B","name":"AllianceForge","sub":"상호를 가린 블라인드 데이터룸에서 공공 DB 팩트만으로 기업 융합·조달 수주 조합을 역제안","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"lab-wave4_metabook_engine","stage":"STAGE_3_LAB","area":"EDU_SAFETY_CULTURE","name":"MetaBookEngine","sub":"구글북스·알라딘·국립중앙도서관 3-Way 목차 대사와 공공누리 제1유형으로 환각 없는 사업계획 각주 생성","badge":"L2 · 이사진 검토","l3_pass":false,"vm1_eol":false,"url":"","history":[]},{"id":"portal-vibe","stage":"STAGE_4_ARCHIVE","area":"EDU_SAFETY_CULTURE","name":"모두의 AI 실험실 (vibe.aitestbed.kr)","sub":"공개 AI 실험실 프리뷰 포털","badge":"외부 참고 포털","l3_pass":false,"vm1_eol":false,"url":"https://vibe.aitestbed.kr/","history":[]},{"id":"portal-aitestbed","stage":"STAGE_4_ARCHIVE","area":"EDU_SAFETY_CULTURE","name":"aitestbed 공식 포털","sub":"공개 AI 테스트베드 포털","badge":"외부 참고 포털","l3_pass":false,"vm1_eol":false,"url":"https://aitestbed.kr/","history":[]},{"id":"portal-koreaconnect","stage":"STAGE_4_ARCHIVE","area":"MINERAL_TRADE_INFRA","name":"KoreaConnect 디지털융합플랫폼","sub":"공공·무역 Open API 포털","badge":"외부 참고 포털","l3_pass":false,"vm1_eol":false,"url":"https://portal.koreaconnect.kr/","history":[]},{"id":"portal-playmcp","stage":"STAGE_4_ARCHIVE","area":"LEGAL_IP_B2B","name":"Kakao PlayMCP 포털","sub":"외부 MCP 서비스 포털","badge":"외부 참고 포털","l3_pass":false,"vm1_eol":false,"url":"https://playmcp.kakao.com/","history":[]}]};
+(function () {
+  const D = window.RAIN_V76;
+  const state = { stage: "CORE_ACTIVE", area: "ALL", q: "" };
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  function closePockets() {
+    $("#left-pocket").classList.remove("open");
+    $("#right-pocket").classList.remove("open");
+    $("#backdrop").classList.remove("open");
+  }
+  function openLeft() { closePockets(); $("#left-pocket").classList.add("open"); $("#backdrop").classList.add("open"); }
+  function openRight(card) {
+    closePockets();
+    if (card) {
+      const hist = (card.history && card.history.length)
+        ? `<div class="detail-box"><strong>[이전 버전 이력]</strong><ul style="margin:6px 0 0;padding-left:16px;">${card.history.map((h) => "<li>" + esc(h) + "</li>").join("")}</ul></div>`
+        : "";
+      const eol = card.vm1_eol ? `<div class="detail-box" style="border-color:var(--warn);color:var(--warn);"><strong>[운영 안내]</strong> VM1 12/31 EOL · 이전 대상</div>` : "";
+      const link = card.url
+        ? `<div class="detail-box"><a class="link-btn" href="${esc(card.url)}" target="_blank" rel="noopener noreferrer">공개 데모 열기 ↗</a></div>`
+        : `<div class="detail-box">대외 시연·협의 시 개별 배포 링크가 제공됩니다.</div>`;
+      $("#right-body").innerHTML =
+        `<div class="detail-box"><div style="font-weight:800;font-size:14px;margin-bottom:4px;">${esc(card.name)}</div><div style="color:var(--muted);">${esc(card.sub)}</div></div>` +
+        eol + link + hist;
+    }
+    $("#right-pocket").classList.add("open");
+    $("#backdrop").classList.add("open");
+  }
+
+  function render() {
+    const q = state.q.trim().toLowerCase();
+    const sCnt = {
+      CORE_ACTIVE: D.cards.filter((c) => c.stage === "STAGE_1_LIVE" || c.stage === "STAGE_2_ACTIVE").length,
+      STAGE_1_LIVE: D.cards.filter((c) => c.stage === "STAGE_1_LIVE").length,
+      STAGE_2_ACTIVE: D.cards.filter((c) => c.stage === "STAGE_2_ACTIVE").length,
+      STAGE_3_LAB: D.cards.filter((c) => c.stage === "STAGE_3_LAB").length,
+      STAGE_4_ARCHIVE: D.cards.filter((c) => c.stage === "STAGE_4_ARCHIVE").length,
+    };
+    $("#stage-switcher").innerHTML = D.stages.map((s) =>
+      `<button type="button" class="tab-btn ${state.stage === s.id ? "active" : ""}" data-stage="${esc(s.id)}">${esc(s.label)} <span class="tnum">${sCnt[s.id] || 0}</span></button>`
+    ).join("");
+    $("#stage-switcher").querySelectorAll("[data-stage]").forEach((b) => {
+      b.addEventListener("click", () => { state.stage = b.getAttribute("data-stage"); render(); });
+    });
+
+    const stagePool = D.cards.filter((c) => state.stage === "CORE_ACTIVE" ? (c.stage === "STAGE_1_LIVE" || c.stage === "STAGE_2_ACTIVE") : c.stage === state.stage);
+
+    $("#area-switcher").innerHTML = D.areas.map((a) => {
+      const cnt = a.id === "ALL" ? stagePool.length : stagePool.filter((c) => c.area === a.id).length;
+      return `<button type="button" class="chip ${state.area === a.id ? "active" : ""}" data-area="${esc(a.id)}">${esc(a.label)} <span class="tnum">${cnt}</span></button>`;
+    }).join("");
+    $("#area-switcher").querySelectorAll("[data-area]").forEach((b) => {
+      b.addEventListener("click", () => { state.area = b.getAttribute("data-area"); render(); });
+    });
+
+    $("#left-body").innerHTML = D.stages.map((s) =>
+      `<button type="button" class="btn" style="text-align:left;" data-lt-stage="${esc(s.id)}">${esc(s.label)} (${sCnt[s.id] || 0})</button>`
+    ).join("");
+    $("#left-body").querySelectorAll("[data-lt-stage]").forEach((b) => {
+      b.addEventListener("click", () => { state.stage = b.getAttribute("data-lt-stage"); closePockets(); render(); });
+    });
+
+    const list = stagePool.filter((c) => {
+      if (state.area !== "ALL" && c.area !== state.area) return false;
+      if (q && !(c.name + " " + c.sub + " " + c.badge).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    $("#meta-count").textContent = list.length + "건 표시";
+    $("#cards-grid").innerHTML = list.map((c) => `
+      <article class="card" data-card-id="${esc(c.id)}" data-stage="${esc(c.stage)}" data-area="${esc(c.area)}" tabindex="0">
+        <div class="card-title">${esc(c.name)}</div>
+        <div class="card-sub">${esc(c.sub)}</div>
+        <div class="card-foot">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="pill ${c.l3_pass ? "pill-ok" : ""}">${esc(c.badge)}</span>
+            ${c.vm1_eol ? '<span class="pill pill-warn">VM1 12/31 EOL · 이전 대상</span>' : ''}
+          </div>
+          <span style="font-size:11.5px;color:var(--accent);">${c.url ? "공개 데모 ↗" : "상세 보기"}</span>
+        </div>
+      </article>`).join("") || '<div class="detail-box">표시할 항목이 없습니다.</div>';
+
+    $("#cards-grid").querySelectorAll(".card").forEach((el) => {
+      el.addEventListener("click", () => {
+        const c = D.cards.find((x) => x.id === el.getAttribute("data-card-id"));
+        if (c) openRight(c);
+      });
+    });
+  }
+
+  $("#btn-left").addEventListener("click", openLeft);
+  $("#btn-right").addEventListener("click", () => openRight(null));
+  $("#btn-close-left").addEventListener("click", closePockets);
+  $("#btn-close-right").addEventListener("click", closePockets);
+  $("#backdrop").addEventListener("click", closePockets);
+  $("#inp-search").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#inp-search").focus(); }
+    if (e.key === "Escape") closePockets();
+  });
+  $("#theme-group").querySelectorAll("[data-theme]").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.documentElement.setAttribute("data-theme", b.getAttribute("data-theme"));
+      $("#theme-group").querySelectorAll("[data-theme]").forEach((x) => x.classList.toggle("active", x === b));
+    });
+  });
+  $("#scale-group").querySelectorAll("[data-density]").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.documentElement.setAttribute("data-density", b.getAttribute("data-density"));
+      $("#scale-group").querySelectorAll("[data-density]").forEach((x) => x.classList.toggle("active", x === b));
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
